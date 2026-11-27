@@ -1,2 +1,2 @@
-# MedaltvDownloader
-vibecoded medal tv downloader
+# Medaltv Downloader
+Vibecoded medal.tv downloader

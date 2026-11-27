@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medal.tv Downloader — Clean MP4 Clips Without Watermark</title>
+  <style>
+    :root {
+      --bg: #0d0d11;
+      --surface: #15151d;
+      --surface-light: #1e1e29;
+      --border: #2c2538;
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --orange: #ff9100;
+      --purple: #581c87;
+      --deep-purple: #2e1065;
+      --gradient: linear-gradient(135deg, #ff9100 0%, #581c87 55%, #2e1065 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--gradient);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--gradient);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 56px 0 48px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 145, 0, 0.1);
+      border: 1px solid rgba(255, 145, 0, 0.3);
+      color: #ffb74d;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ff9100, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 560px;
+      margin: 0 auto 34px;
+    }
+
+    /* Gradient Border Button */
+    .btn-wrap {
+      display: inline-block;
+      padding: 2px;
+      border-radius: 12px;
+      background: var(--gradient);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-wrap:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(88, 28, 135, 0.45);
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 30px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-download:hover {
+      background: #171520;
+    }
+
+    .meta-info {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* App Mockup Preview */
+    .mockup {
+      max-width: 540px;
+      margin: 48px auto 0;
+      background: #121216;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .mockup-bar {
+      height: 5px;
+      background: var(--gradient);
+    }
+
+    .mockup-body {
+      padding: 26px 28px 24px;
+    }
+
+    .mockup-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .mockup-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .mockup-input {
+      background: #1c1c24;
+      border: 2px solid #3b2f4a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #6b7280;
+      font-size: 0.85rem;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .mockup-folder {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    .mockup-browse {
+      background: #23232e;
+      border: 1px solid #4c3866;
+      padding: 4px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    .mockup-btn {
+      padding: 2px;
+      border-radius: 10px;
+      background: var(--gradient);
+      margin-bottom: 14px;
+    }
+
+    .mockup-btn-inner {
+      background: #121216;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .mockup-progress {
+      height: 7px;
+      background: #1e1e28;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .mockup-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+    }
+
+    .mockup-status {
+      font-size: 0.78rem;
+      color: #4ade80;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 64px 0 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Defender Notice */
+    .notice {
+      background: var(--surface);
+      border: 1px solid #3b2f4a;
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 64px;
+    }
+
+    .notice h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: #ffb74d;
+    }
+
+    .notice p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #c084fc;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">↓</div>
+        <span>Medal.tv Downloader</span>
+      </div>
+      <a class="nav-link" href="https://github.com/TVOJE-JMENO/MedalDownloader" target="_blank">GitHub Source →</a>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Windows Desktop App • Free &amp; Open Source</div>
+      <h1>Download Medal.tv Clips<br /><span class="gradient-text">Without Watermarks</span></h1>
+      <p class="subtitle">
+        A lightweight desktop utility that grabs clean, original-quality MP4 clips straight from any Medal.tv link—no ads, no browser extensions.
+      </p>
+
+      <!-- TADY VLOŽ PŘÍMÝ ODKAZ Z GITHUB RELEASES -->
+      <div class="btn-wrap">
+        <a class="btn-download" href="https://github.com/TVOJE-JMENO/MedalDownloader/releases/latest/download/MedalDownloader.exe">
+          ⬇ Download for Windows (.exe)
+        </a>
+      </div>
+      <div class="meta-info">Windows 10 / 11 (64-bit) • Portable single file</div>
+
+      <div class="mockup">
+        <div class="mockup-bar"></div>
+        <div class="mockup-body">
+          <div class="mockup-title">Medal.tv Downloader</div>
+          <div class="mockup-sub">Paste a clip link to download clean MP4 without watermark</div>
+          <div class="mockup-input">https://medal.tv/games/valorant/clips/...</div>
+          <div class="mockup-folder">
+            <span>Save to: C:\Users\Downloads</span>
+            <span class="mockup-browse">Browse</span>
+          </div>
+          <div class="mockup-btn">
+            <div class="mockup-btn-inner">Download Clip</div>
+          </div>
+          <div class="mockup-progress">
+            <div class="mockup-progress-fill"></div>
+          </div>
+          <div class="mockup-status">Done! Saved as insane_clutch.mp4</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="card">
+        <h3>Clean MP4 Output</h3>
+        <p>Downloads the original video stream directly without the Medal watermark overlay.</p>
+      </div>
+      <div class="card">
+        <h3>Portable &amp; Fast</h3>
+        <p>Single standalone executable. No installation required—just open, paste a link, and save.</p>
+      </div>
+      <div class="card">
+        <h3>No Ads or Popups</h3>
+        <p>Skip sketchy online downloader sites full of redirects and download limits.</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      <h4>Windows SmartScreen / Defender Note</h4>
+      <p>
+        Since this app is built with Python and doesn't use a paid commercial certificate, Windows SmartScreen or Defender may flag it as a false positive. If that happens, click <strong>"More info → Run anyway"</strong> or add an exception. The complete source code is public on GitHub.
+      </p>
+    </div>
+
+    <footer>
+      Built by Matyáš Kaňák • <a href="https://github.com/TVOJE-JMENO/MedalDownloader" target="_blank">View on GitHub</a> • For personal use only. Not affiliated with Medal.tv.
+    </footer>
+  </div>
+</body>
+</html>
